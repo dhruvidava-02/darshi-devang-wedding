@@ -1,0 +1,2000 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Darshi & Devang | Two Journeys. One Forever.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --rose: #d99aa8;
+  --deep-rose: #9d596b;
+  --gold: #c6a15b;
+  --light-gold: #ead5a0;
+  --sage: #a8b69a;
+  --lavender: #b8a5cb;
+  --ivory: #f7f0e6;
+  --dark: #493638;
+  --brown: #553c39;
+  --green: #566b57;
+  --terracotta: #c87950;
+  --deep-terracotta: #a94f35;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  color: var(--dark);
+  background: var(--ivory);
+  overflow: hidden;
+}
+
+button { font-family: inherit; }
+
+/* FLOATING PARTICLES */
+
+#particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  bottom: -15px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: .55;
+  animation: floatParticle 10s linear infinite;
+}
+
+@keyframes floatParticle {
+  from { transform: translateY(0) scale(.6); opacity: 0; }
+  20% { opacity: .65; }
+  to { transform: translateY(-110vh) scale(1.3); opacity: 0; }
+}
+
+/* OPENING GATE */
+
+.entrance {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(ellipse at center, #7c625b 0%, #4c3937 65%, #302526 100%);
+  overflow: hidden;
+  transition: opacity 1.3s ease, visibility 1.3s ease;
+}
+
+.entrance.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.gate-surround {
+  position: absolute;
+  width: min(88vw, 660px);
+  height: min(92vh, 790px);
+  border: 2px solid rgba(234,213,160,.65);
+  border-radius: 48% 48% 4px 4px / 24% 24% 4px 4px;
+  box-shadow: 0 0 0 9px rgba(198,161,91,.12), 0 0 50px rgba(0,0,0,.4);
+}
+
+.door-frame {
+  position: absolute;
+  width: min(80vw, 590px);
+  height: min(84vh, 730px);
+  overflow: hidden;
+  border: 7px solid #98734c;
+  border-bottom: 0;
+  border-radius: 48% 48% 0 0 / 24% 24% 0 0;
+  background: #3d2927;
+  box-shadow: inset 0 0 0 3px #d4b579, inset 0 0 0 11px #5c4035, 0 20px 60px rgba(0,0,0,.5);
+}
+
+.door-arch {
+  position: absolute;
+  inset: 12px 12px 0;
+  border: 2px solid rgba(234,213,160,.65);
+  border-bottom: 0;
+  border-radius: 48% 48% 0 0 / 24% 24% 0 0;
+  pointer-events: none;
+}
+
+.door-pair {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  perspective: 1200px;
+}
+
+.door {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 34px, rgba(0,0,0,.13) 35px 37px),
+    linear-gradient(90deg, #4b3029, #75503a 45%, #4a3029);
+  border: 2px solid #b18a54;
+  box-shadow: inset 0 0 25px rgba(0,0,0,.4);
+  transition: transform 2s cubic-bezier(.7,0,.2,1);
+}
+
+.door.left { transform-origin: left center; }
+.door.right { transform-origin: right center; }
+.entrance.open .door.left { transform: rotateY(-105deg); }
+.entrance.open .door.right { transform: rotateY(105deg); }
+
+.door-pattern {
+  position: absolute;
+  inset: 18px;
+  border: 1px solid #d3b477;
+  border-radius: 48% 48% 4px 4px / 22% 22% 4px 4px;
+}
+
+.door-pattern:before,
+.door-pattern:after {
+  content: "✦";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #e2c58c;
+  font-size: 25px;
+}
+
+.door-pattern:before { top: 24%; }
+.door-pattern:after { bottom: 24%; }
+
+.door-handle {
+  position: absolute;
+  top: 52%;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #e6c17a;
+  box-shadow: 0 0 0 4px rgba(198,161,91,.35);
+}
+
+.door.left .door-handle { right: 15px; }
+.door.right .door-handle { left: 15px; }
+
+.toran {
+  position: absolute;
+  top: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  color: #e9cc8d;
+  font-size: clamp(20px, 4vw, 32px);
+  letter-spacing: 12px;
+  white-space: nowrap;
+  text-shadow: 0 2px 8px #261b19;
+}
+
+.entrance-content {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  color: #fff8ed;
+  padding: 25px;
+  width: 90%;
+  max-width: 650px;
+  text-shadow: 0 2px 12px rgba(0,0,0,.85);
+}
+
+.entrance-kicker {
+  color: #f5dfae;
+  letter-spacing: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.entrance-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(39px, 7vw, 68px);
+  font-weight: 700;
+  line-height: 1.12;
+  margin: 0 0 20px;
+  color: #fff0d1;
+  text-shadow: 0 3px 15px rgba(0,0,0,.9);
+}
+
+.entrance-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(39px, 7vw, 60px);
+  font-weight: 700;
+  color: #f2d49a;
+  letter-spacing: 1px;
+  line-height: 1.1;
+  margin: 0 auto 30px;
+  text-shadow: 0 3px 15px rgba(0,0,0,.9);
+}
+
+.enter-button {
+  background: linear-gradient(135deg, #ead5a0, #b88b4e);
+  border: 1px solid #f4e5c2;
+  border-radius: 2px;
+  padding: 13px 34px;
+  color: #49352f;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(0,0,0,.25);
+  transition: transform .3s, box-shadow .3s;
+}
+
+.enter-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0,0,0,.35);
+}
+
+/* ELEPHANT PROCESSION */
+
+.royal-procession {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: none;
+  overflow: hidden;
+  text-align: center;
+  background: radial-gradient(ellipse at center, #fff8ef 0%, #f0dfd8 58%, #dfc6c6 100%);
+}
+
+.royal-procession.active { display: block; }
+
+.procession-heading {
+  position: absolute;
+  top: 7%;
+  left: 15px;
+  right: 15px;
+  z-index: 3;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(29px, 5vw, 48px);
+  font-weight: 700;
+  color: #754653;
+  letter-spacing: 1px;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.procession-caption {
+  position: absolute;
+  top: calc(7% + 65px);
+  left: 15px;
+  right: 15px;
+  color: #715c53;
+  font-size: clamp(10px, 1.7vw, 13px);
+  line-height: 1.8;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.procession-stage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 22%;
+  height: 43%;
+}
+
+.elephant-wrap {
+  position: absolute;
+  width: min(53vw, 570px);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+}
+
+.elephant-wrap.left {
+  left: -2%;
+  transform: translateX(-110%);
+}
+
+.elephant-wrap.right {
+  right: -2%;
+  transform: translateX(110%);
+}
+
+.royal-procession.active .elephant-wrap.left {
+  animation: elephantLeft 2.8s cubic-bezier(.2,.8,.2,1) .25s forwards;
+}
+
+.royal-procession.active .elephant-wrap.right {
+  animation: elephantRight 2.8s cubic-bezier(.2,.8,.2,1) .25s forwards;
+}
+
+@keyframes elephantLeft {
+  to { transform: translateX(3%); opacity: 1; }
+}
+
+@keyframes elephantRight {
+  to { transform: translateX(-3%); opacity: 1; }
+}
+
+.elephant-art {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 15px 12px rgba(70,45,42,.28));
+}
+
+.elephant-wrap.right .elephant-art { transform: scaleX(-1); }
+
+.scroll-area {
+  position: absolute;
+  z-index: 5;
+  top: 66%;
+  left: 50%;
+  width: min(82vw, 570px);
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.scroll-area.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.royal-scroll {
+  position: relative;
+  padding: 20px 18px;
+  border: 2px solid #b88b4e;
+  outline: 1px solid #e8cc8c;
+  outline-offset: -7px;
+  background: linear-gradient(90deg, #d8b779, #f8e8bf 16%, #fff3d4 50%, #f8e8bf 84%, #d8b779);
+  box-shadow: 0 9px 25px rgba(87,55,39,.2);
+}
+
+.royal-scroll:before,
+.royal-scroll:after {
+  content: "❧";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9c7040;
+  font-size: 28px;
+}
+
+.royal-scroll:before { left: 12px; }
+.royal-scroll:after { right: 12px; transform: translateY(-50%) scaleX(-1); }
+
+.scroll-names,
+.scroll-date { display: none; }
+
+.scroll-names.visible,
+.scroll-date.visible {
+  display: block;
+  animation: scrollReveal 1s ease both;
+}
+
+@keyframes scrollReveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.scroll-names {
+  font-family: 'Cormorant Garamond', serif;
+  color: #513a32;
+  font-size: clamp(26px, 5vw, 43px);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.scroll-date {
+  font-family: 'Playfair Display', serif;
+  color: #6d4850;
+  font-size: clamp(17px, 3vw, 23px);
+  letter-spacing: 3px;
+  padding: 5px;
+}
+
+.scroll-small {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #6d5140;
+  margin-bottom: 7px;
+}
+
+.scroll-divider {
+  color: #aa7a40;
+  margin: 7px auto;
+  font-size: 17px;
+}
+
+/* TRANSITION */
+
+.transition-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  display: none;
+  background: #463536;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+.transition-screen.active {
+  display: block;
+  opacity: 1;
+}
+
+/* MAIN PAGE */
+
+#mainContent {
+  display: none;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+#mainContent.visible {
+  display: block;
+  opacity: 1;
+}
+
+/* BADAL MAHAL */
+
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 50px 20px;
+  overflow: hidden;
+  background: #54413d;
+}
+
+.hero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(36,28,28,.25), rgba(36,28,28,.72));
+  z-index: 1;
+}
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  animation: heroZoom 18s ease-in-out infinite alternate;
+}
+
+@keyframes heroZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.09); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  color: #fff5e9;
+}
+
+.hero-eyebrow {
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: #f0dba9;
+  margin-bottom: 22px;
+}
+
+.hero-script {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(54px, 10vw, 100px);
+  font-weight: 600;
+  line-height: 1;
+  color: #f7e6c5;
+  margin: 0 0 10px;
+  text-shadow: 0 3px 15px rgba(0,0,0,.35);
+}
+
+.hero-place {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 5vw, 48px);
+  letter-spacing: 7px;
+  font-weight: 500;
+  margin: 0 0 18px;
+}
+
+.hero-tagline {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #f1dfbd;
+}
+
+.hero-date {
+  margin-top: 35px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  color: #f5e3c2;
+  letter-spacing: 2px;
+}
+
+/* JHAROKHA COUNTDOWN */
+
+.countdown-section {
+  position: relative;
+  overflow: hidden;
+  padding: 90px 18px 100px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 15%, #fff8ed 0%, #f2e5d9 55%, #ead9d0 100%);
+}
+
+.countdown-section:before,
+.countdown-section:after {
+  content: "✦";
+  position: absolute;
+  color: rgba(198,161,91,.4);
+  font-size: 30px;
+}
+
+.countdown-section:before { top: 50px; left: 9%; }
+.countdown-section:after { bottom: 55px; right: 9%; }
+
+.countdown-kicker {
+  color: var(--deep-terracotta);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.countdown-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(38px, 6vw, 58px);
+  line-height: 1.05;
+  font-weight: 600;
+  color: var(--brown);
+  margin: 0 0 12px;
+}
+
+.countdown-intro {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  color: #80675e;
+  margin: 0 auto 42px;
+}
+
+/* JHAROKHA FRAME */
+
+.jharokha {
+  position: relative;
+  width: min(100%, 790px);
+  margin: 0 auto;
+  padding: 17px;
+  background: linear-gradient(135deg, #a94f35, #d18a60 48%, #a94f35);
+  border: 2px solid #bd8c4d;
+  border-radius: 49% 49% 9px 9px / 23% 23% 9px 9px;
+  box-shadow: 0 16px 35px rgba(88,55,42,.19);
+}
+
+.jharokha-inner {
+  position: relative;
+  overflow: hidden;
+  padding: 70px 35px 36px;
+  border: 2px solid #e6c58b;
+  border-radius: 49% 49% 5px 5px / 23% 23% 5px 5px;
+  background:
+    radial-gradient(ellipse at 50% 15%, #fffaf1 0%, #f7eee3 65%, #f0dfd5 100%);
+}
+
+.jharokha-inner:before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(169,79,53,.42);
+  border-radius: 49% 49% 3px 3px / 23% 23% 3px 3px;
+  pointer-events: none;
+}
+
+.jharokha-inner:after {
+  content: "✦  ❀  ✦";
+  position: absolute;
+  top: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  color: #b77a43;
+  font-size: 19px;
+  letter-spacing: 7px;
+}
+
+.jharokha-top-ornament {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 68px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #e4c58e;
+  border-radius: 50%;
+  color: #f8e8c7;
+  background: #a94f35;
+  font-size: 26px;
+  box-shadow: 0 3px 10px rgba(80,45,35,.2);
+}
+
+.jharokha-side {
+  position: absolute;
+  top: 32%;
+  bottom: 0;
+  width: 15px;
+  background: linear-gradient(90deg, #9f4d36, #d28b60, #9f4d36);
+  border: 1px solid #d9b77e;
+}
+
+.jharokha-side.left { left: 0; }
+.jharokha-side.right { right: 0; }
+
+.jharokha-base {
+  position: relative;
+  z-index: 2;
+  height: 17px;
+  width: calc(100% + 20px);
+  margin: 0 -10px;
+  background: linear-gradient(180deg, #e2bd7e, #a94f35 55%, #87412f);
+  border: 1px solid #e5c78d;
+  box-shadow: 0 7px 9px rgba(72,42,32,.17);
+}
+
+.countdown-label {
+  position: relative;
+  z-index: 2;
+  color: var(--deep-terracotta);
+  font-size: 10px;
+  letter-spacing: 4px;
+  font-weight: 600;
+  margin: 0 0 13px;
+}
+
+.countdown-date {
+  position: relative;
+  z-index: 2;
+  font-family: 'Playfair Display', serif;
+  color: #765048;
+  font-size: clamp(17px, 3vw, 22px);
+  letter-spacing: 3px;
+  margin-bottom: 28px;
+}
+
+.countdown-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.countdown-box {
+  position: relative;
+  padding: 19px 8px 15px;
+  min-width: 0;
+  background: linear-gradient(145deg, #fffaf3, #f2dfd9);
+  border: 1px solid #d6a16f;
+  outline: 1px solid rgba(198,161,91,.45);
+  outline-offset: 3px;
+  box-shadow: 0 5px 13px rgba(93,59,47,.09);
+}
+
+.countdown-number {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  color: #a94f35;
+  font-size: clamp(31px, 6vw, 52px);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-unit {
+  display: block;
+  margin-top: 8px;
+  color: #79594d;
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.countdown-bottom {
+  position: relative;
+  z-index: 2;
+  margin: 30px auto 0;
+  color: #9b654c;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-style: italic;
+}
+
+.countdown-bottom span {
+  color: #bd8a4d;
+  font-style: normal;
+  padding: 0 8px;
+}
+
+.countdown-finished {
+  display: none;
+  position: relative;
+  z-index: 2;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(23px, 4vw, 34px);
+  color: var(--deep-terracotta);
+  margin-top: 25px;
+}
+
+.countdown-finished.show { display: block; }
+/* ADD TO CALENDAR BUTTON */
+
+.calendar-button {
+  position: relative;
+  z-index: 3;
+  display: inline-block;
+  margin-top: 25px;
+  padding: 13px 27px;
+  border: 1px solid #bd8c4d;
+  background: linear-gradient(135deg, #ead5a0, #c6a15b);
+  color: #493638;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 5px 14px rgba(93,59,47,.12);
+  transition: transform .3s, box-shadow .3s;
+}
+
+.calendar-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(93,59,47,.2);
+}
+/* SHARED SECTIONS */
+
+.section {
+  position: relative;
+  padding: 90px 22px;
+  text-align: center;
+}
+
+.section-inner {
+  width: min(100%, 980px);
+  margin: auto;
+}
+
+.section-kicker {
+  color: var(--deep-rose);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 10px;
+  margin-bottom: 13px;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: clamp(37px, 6vw, 58px);
+  color: var(--brown);
+  margin: 0 0 18px;
+}
+
+.section-intro {
+  max-width: 650px;
+  margin: 0 auto;
+  color: #786963;
+  line-height: 1.9;
+  font-size: 13px;
+}
+
+.ornament {
+  color: var(--gold);
+  font-size: 24px;
+  margin: 15px auto;
+}
+
+/* INVITATION */
+
+.invitation {
+  background: linear-gradient(145deg, #f7eee5, #eee4e6);
+}
+
+.invitation-frame {
+  position: relative;
+  max-width: 790px;
+  margin: 35px auto 0;
+  padding: 55px 28px;
+  border: 1px solid var(--gold);
+  outline: 1px solid rgba(198,161,91,.5);
+  outline-offset: 8px;
+  background: rgba(255,250,242,.7);
+}
+
+.invitation-frame:before,
+.invitation-frame:after {
+  content: "❧";
+  position: absolute;
+  color: var(--gold);
+  font-size: 32px;
+}
+
+.invitation-frame:before { top: 10px; left: 15px; }
+.invitation-frame:after { bottom: 10px; right: 15px; transform: rotate(180deg); }
+
+.invite-host {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  line-height: 1.5;
+  color: #69524b;
+  max-width: 610px;
+  margin: 0 auto 28px;
+}
+
+.couple-names {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 6vw, 52px);
+  line-height: 1.15;
+  color: var(--deep-rose);
+  font-weight: 600;
+}
+
+.couple-ampersand {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: var(--gold);
+  font-size: 29px;
+  margin: 8px 0;
+}
+
+.parent-names {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  line-height: 1.55;
+  letter-spacing: 1px;
+  color: #765a50;
+  margin: 4px auto 18px;
+}
+
+.invite-footer {
+  margin-top: 28px;
+  color: #826b5c;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* WEDDING EVENTS - JHAROKHA CARDS */
+
+.events {
+  background: linear-gradient(160deg, #e7e8dc, #f4e8e4 55%, #eee4ef);
+}
+
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 24px;
+  margin-top: 45px;
+}
+
+.event-card {
+  position: relative;
+  padding: 35px 22px 27px;
+  min-height: 235px;
+  background: rgba(255,250,243,.82);
+  border: 1px solid var(--gold);
+  border-radius: 48% 48% 5px 5px / 22% 22% 5px 5px;
+  outline: 1px solid rgba(198,161,91,.35);
+  outline-offset: 5px;
+  box-shadow: 0 9px 22px rgba(80,59,51,.08);
+}
+
+.event-card:before {
+  content: "✦";
+  display: block;
+  color: var(--gold);
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.event-date {
+  color: var(--deep-rose);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 10px;
+  margin-bottom: 9px;
+}
+
+.event-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  color: var(--brown);
+  margin: 0 0 12px;
+  line-height: 1.1;
+}
+
+.event-time {
+  font-size: 12px;
+  color: #77665d;
+  line-height: 1.8;
+}
+
+.event-place {
+  font-size: 10px;
+  line-height: 1.7;
+  color: #8c7770;
+  margin-top: 10px;
+}
+/* GOOGLE MAPS VENUE BUTTON */
+
+.map-button {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 10px 17px;
+  border: 1px solid #bd8c4d;
+  background: linear-gradient(135deg, #fff8ed, #ead5a0);
+  color: #65483e;
+  text-decoration: none;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  transition: transform .3s, box-shadow .3s;
+}
+
+.map-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 13px rgba(93,59,47,.15);
+}
+.final-note {
+  margin: 55px auto 0;
+  max-width: 650px;
+  color: #80675e;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  line-height: 1.5;
+}
+/* ROYAL RSVP SECTION */
+
+.rsvp-section {
+  padding: 85px 20px;
+  text-align: center;
+  background: linear-gradient(145deg, #f7eee5, #eee4e6);
+}
+
+.rsvp-frame {
+  max-width: 680px;
+  margin: 35px auto 0;
+  padding: 45px 25px;
+  border: 1px solid var(--gold);
+  outline: 1px solid rgba(198,161,91,.4);
+  outline-offset: 7px;
+  background: rgba(255,250,242,.8);
+}
+
+.rsvp-question {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(25px, 5vw, 36px);
+  color: var(--brown);
+  margin-bottom: 28px;
+}
+
+.rsvp-options {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.rsvp-choice {
+  min-width: 190px;
+  padding: 15px 22px;
+  border: 1px solid var(--gold);
+  background: linear-gradient(135deg, #fffaf1, #f0e1d6);
+  color: var(--brown);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.rsvp-choice:hover,
+.rsvp-choice.selected {
+  background: linear-gradient(135deg, #ead5a0, #c6a15b);
+  transform: translateY(-3px);
+}
+
+.guest-count-area {
+  display: none;
+  margin-top: 30px;
+}
+
+.guest-count-area.visible {
+  display: block;
+  animation: scrollReveal .6s ease both;
+}
+
+.guest-count-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  color: var(--brown);
+  margin-bottom: 17px;
+}
+
+.guest-count-options {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.guest-count-button {
+  width: 43px;
+  height: 43px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: #fffaf1;
+  color: var(--brown);
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  transition: .25s;
+}
+
+.guest-count-button.selected {
+  background: var(--deep-rose);
+  color: white;
+  border-color: var(--deep-rose);
+}
+
+.rsvp-submit {
+  display: none;
+  margin: 25px auto 0;
+  padding: 13px 30px;
+  border: 1px solid var(--gold);
+  background: linear-gradient(135deg, #ead5a0, #c6a15b);
+  color: #493638;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+.rsvp-submit.visible {
+  display: inline-block;
+}
+
+.rsvp-message {
+  margin-top: 20px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+  color: var(--green);
+}
+.invitation-code-area {
+  margin: 22px auto;
+  max-width: 380px;
+  text-align: center;
+}
+
+.invitation-code-area label {
+  display: block;
+  margin-bottom: 10px;
+  color: #8b642c;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.invitation-code-area input {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #c5a46d;
+  border-radius: 5px;
+  background: #fffdf8;
+  color: #49351f;
+  font-size: 15px;
+  text-align: center;
+  letter-spacing: 2px;
+  outline: none;
+}
+
+.invitation-code-area input:focus {
+  border-color: #9b7135;
+  box-shadow: 0 0 5px rgba(155, 113, 53, 0.25);
+}
+@media (max-width: 500px) {
+  .rsvp-frame { padding: 35px 15px; }
+  .rsvp-choice { min-width: 145px; }
+}
+/* FOOTER */
+
+.footer {
+  padding: 48px 20px;
+  text-align: center;
+  color: #f4e7d2;
+  background: #594342;
+}
+
+.footer-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  color: #ead5a0;
+  margin-bottom: 10px;
+}
+
+.footer p {
+  font-size: 9px;
+  letter-spacing: 3px;
+  line-height: 2;
+}
+
+/* REVEAL */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .gate-surround { width: 94vw; }
+  .door-frame { width: 88vw; }
+  .toran { letter-spacing: 6px; }
+
+  .procession-heading { top: 6%; }
+  .procession-caption {
+    top: calc(6% + 55px);
+    line-height: 1.8;
+    letter-spacing: 1px;
+  }
+
+  .procession-stage {
+    top: 20%;
+    height: 48%;
+  }
+
+  .elephant-wrap { width: 58vw; }
+  .scroll-area { top: 65%; width: 88vw; }
+  .royal-scroll { padding: 18px 12px; }
+  .royal-scroll:before,
+  .royal-scroll:after { font-size: 19px; }
+
+  .countdown-section { padding: 70px 12px 80px; }
+  .countdown-intro { font-size: 18px; margin-bottom: 35px; }
+  .jharokha { padding: 10px; }
+  .jharokha-inner { padding: 65px 17px 30px; }
+  .countdown-grid { gap: 9px; }
+  .countdown-box { padding: 16px 4px 12px; }
+  .countdown-unit { font-size: 8px; letter-spacing: 1px; }
+  .countdown-date { font-size: 16px; letter-spacing: 2px; }
+
+  .section { padding: 70px 18px; }
+  .invitation-frame { padding: 45px 17px; }
+  .invite-host { font-size: 21px; }
+  .parent-names { font-size: 17px; }
+  .event-grid { grid-template-columns: 1fr; gap: 22px; }
+  .event-card { min-height: 220px; }
+}
+
+@media (max-width: 380px) {
+  .countdown-grid { gap: 6px; }
+  .countdown-box { padding: 14px 2px 11px; }
+  .countdown-number { font-size: 29px; }
+  .countdown-unit { font-size: 7px; letter-spacing: .5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *:before, *:after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<!-- OPENING ROYAL GATE -->
+
+<section class="entrance" id="entrance">
+  <div class="gate-surround"></div>
+
+  <div class="door-frame">
+    <div class="door-arch"></div>
+    <div class="door-pair">
+      <div class="door left">
+        <div class="door-pattern"></div>
+        <div class="door-handle"></div>
+      </div>
+      <div class="door right">
+        <div class="door-pattern"></div>
+        <div class="door-handle"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toran">✦ ❀ ✦ ❀ ✦</div>
+
+  <div class="entrance-content">
+    <div class="entrance-kicker">WITH THE BLESSINGS OF OUR FAMILIES</div>
+    <h1 class="entrance-title">A Royal Celebration<br>of Togetherness</h1>
+    <div class="entrance-subtitle">Darshi &amp; Devang</div>
+    <button class="enter-button" id="enterButton">ENTER THE CELEBRATION</button>
+  </div>
+</section>
+
+<!-- ROYAL PROCESSION -->
+
+<section class="royal-procession" id="procession">
+  <h2 class="procession-heading">A Royal Welcome Awaits</h2>
+  <div class="procession-caption">A celebration of tradition, family and togetherness</div>
+
+  <div class="procession-stage">
+
+    <!-- LEFT ELEPHANT -->
+
+    <div class="elephant-wrap left">
+      <svg class="elephant-art" viewBox="60 40 410 260" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="elephantSkin" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#b7a4a0"/>
+            <stop offset=".55" stop-color="#8f7776"/>
+            <stop offset="1" stop-color="#695657"/>
+          </linearGradient>
+          <linearGradient id="elephantCloth" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#a75f78"/>
+            <stop offset=".5" stop-color="#d99aa8"/>
+            <stop offset="1" stop-color="#8f4d68"/>
+          </linearGradient>
+          <linearGradient id="elephantGold" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f6df9d"/>
+            <stop offset="1" stop-color="#b17c38"/>
+          </linearGradient>
+        </defs>
+
+        <path d="M85 145 Q92 90 170 88 L292 92 Q355 100 372 163
+                 L380 246 Q370 270 340 269 L326 218
+                 L300 218 L291 279 L263 279 L251 216
+                 L167 216 L153 280 L124 280 L119 210
+                 Q78 205 85 145Z"
+              fill="url(#elephantSkin)" stroke="#665454" stroke-width="4"/>
+
+        <path d="M310 105 Q365 77 407 113 Q438 143 422 190
+                 Q412 217 383 226 L345 211 L324 174Z"
+              fill="url(#elephantSkin)" stroke="#665454" stroke-width="4"/>
+
+        <path d="M330 130 Q286 105 277 158 Q271 211 327 213
+                 Q354 183 330 130Z"
+              fill="#a98b88" stroke="#695657" stroke-width="4"/>
+        <path d="M321 145 Q294 139 296 169 Q300 190 323 194"
+              fill="none" stroke="#d1aaa5" stroke-width="5"/>
+
+        <path d="M405 175 Q438 166 444 128 Q448 96 429 76
+                 Q417 64 399 77 Q385 88 398 101
+                 Q413 91 419 108 Q427 135 402 151
+                 Q385 163 375 149"
+              fill="none" stroke="#806a69" stroke-width="26"
+              stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M405 175 Q438 166 444 128 Q448 96 429 76
+                 Q417 64 399 77"
+              fill="none" stroke="#b9a5a0" stroke-width="17"
+              stroke-linecap="round"/>
+
+        <circle cx="394" cy="147" r="5" fill="#352827"/>
+        <circle cx="396" cy="145" r="1.5" fill="#fff"/>
+        <path d="M376 195 Q396 222 411 207 Q399 230 379 218Z"
+              fill="#fff0d2" stroke="#b89d77" stroke-width="2"/>
+
+        <path d="M125 112 Q195 72 293 110 L315 209
+                 Q222 237 124 206Z"
+              fill="url(#elephantCloth)" stroke="url(#elephantGold)" stroke-width="7"/>
+        <path d="M139 125 Q213 94 287 124 L300 193
+                 Q219 214 140 192Z"
+              fill="none" stroke="#f2d59b" stroke-width="3"/>
+        <path d="M160 132 L273 132 M151 157 L286 157 M148 181 L292 181"
+              stroke="#f1d79e" stroke-width="2" opacity=".9"/>
+
+        <g fill="#f8dfaa" stroke="#9c6d3b" stroke-width="1">
+          <path d="M197 130 l8 11 -8 11 -8 -11Z"/>
+          <path d="M241 153 l8 11 -8 11 -8 -11Z"/>
+          <circle cx="166" cy="160" r="5"/>
+          <circle cx="270" cy="181" r="5"/>
+        </g>
+
+        <path d="M350 103 Q380 87 408 109 L418 130
+                 Q384 117 354 137Z"
+              fill="#d7a95d" stroke="#f2d89f" stroke-width="3"/>
+        <circle cx="384" cy="111" r="8" fill="#a65b72" stroke="#f4dba0" stroke-width="2"/>
+        <path d="M366 121 l-7 19 M385 122 l-2 17 M402 120 l5 16"
+              stroke="#e9cf91" stroke-width="3"/>
+
+        <path d="M112 213 Q209 238 310 214" fill="none" stroke="#e3bf77" stroke-width="5"/>
+        <g fill="#e4c17c">
+          <circle cx="145" cy="224" r="5"/>
+          <circle cx="178" cy="230" r="5"/>
+          <circle cx="213" cy="231" r="5"/>
+          <circle cx="250" cy="228" r="5"/>
+          <circle cx="285" cy="222" r="5"/>
+        </g>
+        <path d="M120 273 l35 0 M260 272 l33 0 M326 263 l28 0"
+              stroke="#d8b36d" stroke-width="6"/>
+      </svg>
+    </div>
+
+    <!-- RIGHT ELEPHANT -->
+
+    <div class="elephant-wrap right">
+      <svg class="elephant-art" viewBox="60 40 410 260" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="elephantSkin2" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#b7a4a0"/>
+            <stop offset=".55" stop-color="#8f7776"/>
+            <stop offset="1" stop-color="#695657"/>
+          </linearGradient>
+          <linearGradient id="elephantCloth2" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#8b795d"/>
+            <stop offset=".5" stop-color="#b5b99a"/>
+            <stop offset="1" stop-color="#63785e"/>
+          </linearGradient>
+        </defs>
+
+        <path d="M85 145 Q92 90 170 88 L292 92 Q355 100 372 163
+                 L380 246 Q370 270 340 269 L326 218
+                 L300 218 L291 279 L263 279 L251 216
+                 L167 216 L153 280 L124 280 L119 210
+                 Q78 205 85 145Z"
+              fill="url(#elephantSkin2)" stroke="#665454" stroke-width="4"/>
+
+        <path d="M310 105 Q365 77 407 113 Q438 143 422 190
+                 Q412 217 383 226 L345 211 L324 174Z"
+              fill="url(#elephantSkin2)" stroke="#665454" stroke-width="4"/>
+
+        <path d="M330 130 Q286 105 277 158 Q271 211 327 213
+                 Q354 183 330 130Z"
+              fill="#a98b88" stroke="#695657" stroke-width="4"/>
+        <path d="M321 145 Q294 139 296 169 Q300 190 323 194"
+              fill="none" stroke="#d1aaa5" stroke-width="5"/>
+
+        <path d="M405 175 Q438 166 444 128 Q448 96 429 76
+                 Q417 64 399 77 Q385 88 398 101
+                 Q413 91 419 108 Q427 135 402 151
+                 Q385 163 375 149"
+              fill="none" stroke="#806a69" stroke-width="26"
+              stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M405 175 Q438 166 444 128 Q448 96 429 76
+                 Q417 64 399 77"
+              fill="none" stroke="#b9a5a0" stroke-width="17"
+              stroke-linecap="round"/>
+
+        <circle cx="394" cy="147" r="5" fill="#352827"/>
+        <circle cx="396" cy="145" r="1.5" fill="#fff"/>
+        <path d="M376 195 Q396 222 411 207 Q399 230 379 218Z"
+              fill="#fff0d2" stroke="#b89d77" stroke-width="2"/>
+
+        <path d="M125 112 Q195 72 293 110 L315 209
+                 Q222 237 124 206Z"
+              fill="url(#elephantCloth2)" stroke="#e4d49e" stroke-width="7"/>
+        <path d="M139 125 Q213 94 287 124 L300 193
+                 Q219 214 140 192Z"
+              fill="none" stroke="#f2e0b0" stroke-width="3"/>
+        <path d="M160 132 L273 132 M151 157 L286 157 M148 181 L292 181"
+              stroke="#f1e3bb" stroke-width="2"/>
+
+        <g fill="#f8dfaa" stroke="#8b744c" stroke-width="1">
+          <path d="M197 130 l8 11 -8 11 -8 -11Z"/>
+          <path d="M241 153 l8 11 -8 11 -8 -11Z"/>
+          <circle cx="166" cy="160" r="5"/>
+          <circle cx="270" cy="181" r="5"/>
+        </g>
+
+        <path d="M350 103 Q380 87 408 109 L418 130
+                 Q384 117 354 137Z"
+              fill="#b5b99a" stroke="#f2d89f" stroke-width="3"/>
+        <circle cx="384" cy="111" r="8" fill="#b86d80" stroke="#f4dba0" stroke-width="2"/>
+        <path d="M366 121 l-7 19 M385 122 l-2 17 M402 120 l5 16"
+              stroke="#e9cf91" stroke-width="3"/>
+
+        <path d="M112 213 Q209 238 310 214" fill="none" stroke="#e3bf77" stroke-width="5"/>
+        <g fill="#e4c17c">
+          <circle cx="145" cy="224" r="5"/>
+          <circle cx="178" cy="230" r="5"/>
+          <circle cx="213" cy="231" r="5"/>
+          <circle cx="250" cy="228" r="5"/>
+          <circle cx="285" cy="222" r="5"/>
+        </g>
+        <path d="M120 273 l35 0 M260 272 l33 0 M326 263 l28 0"
+              stroke="#d8b36d" stroke-width="6"/>
+      </svg>
+    </div>
+
+  </div>
+
+  <div class="scroll-area" id="scrollArea">
+    <div class="royal-scroll">
+      <div class="scroll-names" id="scrollNames">
+        <div class="scroll-small">Together with Their Families</div>
+        Darshi &amp; Devang
+        <div class="scroll-divider">✧ ❧ ✧</div>
+      </div>
+      <div class="scroll-date" id="scrollDate">10 · FEBRUARY · 2027</div>
+    </div>
+  </div>
+</section>
+
+<div class="transition-screen" id="transitionScreen"></div>
+
+<!-- MAIN INVITATION WEBSITE -->
+
+<main id="mainContent">
+
+  <!-- BADAL MAHAL REVEAL -->
+
+  <section class="hero">
+    <img class="hero-image"
+      src="https://images.openai.com/static-rsc-4/s9NNVly7Mp0lzMxj-BW-HjTGaRdAGTKuotHWY3qTg3QeG1gUgmbAcYvoFHJDYpeE7-Gxqw2qUih59jcy0ZBW1YLta2-0VcYjIPcrn8TI1uT9RuQoT2JgCvx1o2iszvvcfCbQxOSWGygeWQwxfa6xDjeegrxzx6cr3urlEYbr7UW9RO4XI1NopmksbH7n3q5E?purpose=fullsize"
+      alt="Badal Mahal, Dungarpur">
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">Where Our Story Finds Its Home</div>
+      <h1 class="hero-script">A New Journey</h1>
+      <h2 class="hero-place">DUNGARPUR</h2>
+      <div class="hero-tagline">WHERE A BEAUTIFUL NEW JOURNEY BEGINS</div>
+      <div class="hero-date">10 February 2027</div>
+    </div>
+  </section>
+
+  <!-- JHAROKHA WEDDING COUNTDOWN -->
+
+  <section class="countdown-section">
+    <div class="countdown-kicker">The royal celebration awaits</div>
+    <h2 class="countdown-heading">Counting Down to Forever</h2>
+    <p class="countdown-intro">A beautiful beginning is just around the corner</p>
+
+    <div class="jharokha">
+      <div class="jharokha-top-ornament">✿</div>
+      <div class="jharokha-side left"></div>
+      <div class="jharokha-side right"></div>
+
+      <div class="jharokha-inner">
+        <div class="countdown-label">THE WEDDING OF</div>
+        <div class="countdown-date">DARSHI &amp; DEVANG · 10 FEBRUARY 2027</div>
+
+        <div class="countdown-grid" id="countdownGrid">
+          <div class="countdown-box">
+            <span class="countdown-number" id="days">00</span>
+            <span class="countdown-unit">DAYS</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-number" id="hours">00</span>
+            <span class="countdown-unit">HOURS</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-number" id="minutes">00</span>
+            <span class="countdown-unit">MINUTES</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-number" id="seconds">00</span>
+            <span class="countdown-unit">SECONDS</span>
+          </div>
+        </div>
+
+        <div class="countdown-bottom">
+          <span>✧</span> Until two journeys become one <span>✧</span>
+        </div>
+<a href="#" class="calendar-button" id="calendarButton">
+  ✧ ADD TO CALENDAR ✧
+</a>
+        <div class="countdown-finished" id="countdownFinished">
+          The celebrations have begun! ✧
+        </div>
+      </div>
+      <div class="jharokha-base"></div>
+    </div>
+  </section>
+
+  <!-- INVITATION -->
+
+  <section class="section invitation">
+    <div class="section-inner reveal">
+      <div class="section-kicker">With love and blessings</div>
+      <h2 class="section-title">The Wedding Invitation</h2>
+      <div class="ornament">✧ ❧ ✧</div>
+
+      <div class="invitation-frame">
+        <p class="invite-host">
+          The Dwivedi Family cordially invites you to grace
+          the auspicious wedding celebrations of their beloved daughter.
+        </p>
+
+        <div class="couple-names">Darshi Dwivedi</div>
+        <div class="parent-names">Daughter of Bhargavi &amp; Jaideep Dwivedi</div>
+
+        <div class="couple-ampersand">&amp;</div>
+
+        <div class="couple-names">Devang Pandya</div>
+        <div class="parent-names">Son of Bhavna &amp; Rakesh Pandya</div>
+
+        <div class="ornament">✧ ❧ ✧</div>
+        <div class="invite-footer">
+          Your presence will make our celebrations more special
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEDDING EVENTS -->
+
+  <section class="section events">
+    <div class="section-inner reveal">
+      <div class="section-kicker">Save the dates</div>
+      <h2 class="section-title">Wedding Celebrations</h2>
+      <div class="ornament">✧ ❧ ✧</div>
+      <p class="section-intro">
+        Join us as we celebrate traditions, laughter,
+        music and the coming together of two families.
+      </p>
+
+      <div class="event-grid">
+
+        <article class="event-card">
+          <div class="event-date">Sunday · 7 February 2027</div>
+          <h3>Ganesh Sthapna<br>&amp; Haldi Ceremony</h3>
+          <div class="event-time">9:00 AM onwards</div>
+          <div class="event-place">Place of Residence</div>
+        </article>
+
+        <article class="event-card">
+          <div class="event-date">Tuesday · 9 February 2027</div>
+          <h3>Music Night</h3>
+          <div class="event-time">6:00 PM – 10:00 PM</div>
+         <div class="event-place">Ambedkar Bhavan, Dungarpur</div>
+
+<a
+  class="map-button"
+  href="https://share.google/3EMAmhIqLuTk2inyn"
+  target="_blank"
+  rel="noopener noreferrer">
+  ✧ VIEW ON GOOGLE MAPS ✧
+</a>
+        </article>
+
+        <article class="event-card">
+          <div class="event-date">Wednesday · 10 February 2027</div>
+          <h3>Bada Ganesh</h3>
+          <div class="event-time">6:30 AM</div>
+          <div class="event-place">
+  Atal Bihari Vajhpay Bhavan<br>
+  Near Sadar Thana, Dungarpur
+</div>
+
+<a
+  class="map-button"
+  href="https://www.google.com/maps/search/?api=1&query=Atal+Bihari+Vajhpay+Bhavan+Near+Sadar+Thana+Dungarpur+Rajasthan+India"
+  target="_blank"
+  rel="noopener noreferrer">
+  ✧ VIEW ON GOOGLE MAPS ✧
+</a>
+        </article>
+
+        <article class="event-card">
+          <div class="event-date">Wednesday · 10 February 2027</div>
+          <h3>Grah Shanti Mandap</h3>
+          <div class="event-time">9:00 AM – 12:30 PM</div>
+         <div class="event-place">
+  Atal Bihari Vajhpay Bhavan<br>
+  Near Sadar Thana, Dungarpur
+</div>
+
+<a
+  class="map-button"
+  href="https://www.google.com/maps/search/?api=1&query=Atal+Bihari+Vajhpay+Bhavan+Near+Sadar+Thana+Dungarpur+Rajasthan+India"
+  target="_blank"
+  rel="noopener noreferrer">
+  ✧ VIEW ON GOOGLE MAPS ✧
+</a>
+        </article>
+
+        <article class="event-card">
+          <div class="event-date">Wednesday · 10 February 2027</div>
+          <h3>Hasta Milap</h3>
+          <div class="event-time">Godhuli Vela</div>
+          <div class="event-place">
+  Atal Bihari Vajhpay Bhavan<br>
+  Near Sadar Thana, Dungarpur
+</div>
+
+<a
+  class="map-button"
+  href="https://www.google.com/maps/search/?api=1&query=Atal+Bihari+Vajhpay+Bhavan+Near+Sadar+Thana+Dungarpur+Rajasthan+India"
+  target="_blank"
+  rel="noopener noreferrer">
+  ✧ VIEW ON GOOGLE MAPS ✧
+</a>
+        </article>
+
+        <article class="event-card">
+          <div class="event-date">Wednesday · 10 February 2027</div>
+          <h3>Reception Dinner</h3>
+          <div class="event-time">6:30 PM onwards</div>
+          <div class="event-place">
+  Atal Bihari Vajhpay Bhavan<br>
+  Near Sadar Thana, Dungarpur
+</div>
+
+<a
+  class="map-button"
+  href="https://www.google.com/maps/search/?api=1&query=Atal+Bihari+Vajhpay+Bhavan+Near+Sadar+Thana+Dungarpur+Rajasthan+India"
+  target="_blank"
+  rel="noopener noreferrer">
+  ✧ VIEW ON GOOGLE MAPS ✧
+</a>
+        </article>
+
+      </div>
+
+      <p class="final-note">
+        Together with our families, we look forward to celebrating
+        these cherished moments with you.
+      </p>
+    </div>
+  </section>
+<!-- ROYAL RSVP -->
+
+<section class="rsvp-section">
+  <div class="section-inner reveal">
+
+    <div class="section-kicker">We would be delighted</div>
+    <h2 class="section-title">Kindly Respond</h2>
+    <div class="ornament">✧ ❧ ✧</div>
+
+    <div class="rsvp-frame">
+
+      <div class="rsvp-question">
+        Will you be joining us for the celebration?
+      </div>
+<div class="invitation-code-area">
+  <label for="invitationCode">Your Wedding Invitation Code</label>
+  <input
+    type="text"
+    id="invitationCode"
+    placeholder="Enter your invitation code"
+    autocomplete="off"
+  >
+</div>
+      <div class="rsvp-options">
+        <button class="rsvp-choice" data-response="yes">
+          Joyfully Accept
+        </button>
+
+        <button class="rsvp-choice" data-response="no">
+          Regretfully Decline
+        </button>
+      </div>
+
+      <div class="guest-count-area" id="guestCountArea">
+        <div class="guest-count-title">
+          How many people will be attending?
+        </div>
+
+        <div class="guest-count-options" id="guestCountOptions">
+          <button class="guest-count-button" data-count="1">1</button>
+          <button class="guest-count-button" data-count="2">2</button>
+          <button class="guest-count-button" data-count="3">3</button>
+          <button class="guest-count-button" data-count="4">4</button>
+          <button class="guest-count-button" data-count="5">5</button>
+          <button class="guest-count-button" data-count="6">6</button>
+          <button class="guest-count-button" data-count="7">7</button>
+          <button class="guest-count-button" data-count="8">8</button>
+          <button class="guest-count-button" data-count="9">9</button>
+          <button class="guest-count-button" data-count="10">10</button>
+        </div>
+      </div>
+
+      <button class="rsvp-submit" id="rsvpSubmit">
+        CONFIRM RESPONSE
+      </button>
+
+      <div class="rsvp-message" id="rsvpMessage"></div>
+
+    </div>
+  </div>
+</section>
+  <footer class="footer">
+    <div class="footer-title">Darshi &amp; Devang</div>
+    <p>TWO JOURNEYS. ONE FOREVER.</p>
+    <p>WITH LOVE · FROM DWIVEDI FAMILY</p>
+  </footer>
+
+</main>
+
+<script>
+/* FLOATING GOLDEN PARTICLES */
+
+const particleContainer = document.getElementById("particles");
+
+for (let i = 0; i < 32; i++) {
+  const particle = document.createElement("span");
+  particle.className = "particle";
+  particle.style.left = Math.random() * 100 + "%";
+  particle.style.animationDelay = Math.random() * 10 + "s";
+  particle.style.animationDuration = (7 + Math.random() * 7) + "s";
+  particleContainer.appendChild(particle);
+}
+
+/* OPEN GATE AND START THE PROCESSION */
+
+const enterButton = document.getElementById("enterButton");
+const entrance = document.getElementById("entrance");
+const procession = document.getElementById("procession");
+const scrollArea = document.getElementById("scrollArea");
+const scrollNames = document.getElementById("scrollNames");
+const scrollDate = document.getElementById("scrollDate");
+const transitionScreen = document.getElementById("transitionScreen");
+const mainContent = document.getElementById("mainContent");
+
+let invitationStarted = false;
+
+enterButton.addEventListener("click", () => {
+  if (invitationStarted) return;
+  invitationStarted = true;
+
+  entrance.classList.add("open");
+
+  setTimeout(() => {
+    entrance.classList.add("hidden");
+    procession.classList.add("active");
+  }, 1500);
+
+  setTimeout(() => {
+    scrollArea.classList.add("visible");
+    scrollNames.classList.add("visible");
+  }, 4300);
+
+  setTimeout(() => {
+    scrollNames.classList.remove("visible");
+    scrollDate.classList.add("visible");
+  }, 6900);
+
+  setTimeout(() => {
+    transitionScreen.classList.add("active");
+  }, 9700);
+
+  setTimeout(() => {
+    procession.classList.remove("active");
+    mainContent.classList.add("visible");
+    document.body.style.overflow = "auto";
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, 11200);
+
+  setTimeout(() => {
+    transitionScreen.classList.remove("active");
+  }, 11600);
+});
+
+/* LIVE WEDDING COUNTDOWN */
+
+/* Midnight at the start of 10 February 2027, Indian Standard Time */
+const weddingDate = new Date("2027-02-10T00:00:00+05:30").getTime();
+
+function updateCountdown() {
+  const now = Date.now();
+  const difference = weddingDate - now;
+
+  const daysElement = document.getElementById("days");
+  const hoursElement = document.getElementById("hours");
+  const minutesElement = document.getElementById("minutes");
+  const secondsElement = document.getElementById("seconds");
+  const finishedMessage = document.getElementById("countdownFinished");
+
+  if (difference <= 0) {
+    daysElement.textContent = "00";
+    hoursElement.textContent = "00";
+    minutesElement.textContent = "00";
+    secondsElement.textContent = "00";
+    finishedMessage.classList.add("show");
+    return;
+  }
+
+  const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((difference / (1000 * 60)) % 60);
+  const seconds = Math.floor((difference / 1000) % 60);
+
+  daysElement.textContent = String(days).padStart(2, "0");
+  hoursElement.textContent = String(hours).padStart(2, "0");
+  minutesElement.textContent = String(minutes).padStart(2, "0");
+  secondsElement.textContent = String(seconds).padStart(2, "0");
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+/* ADD WEDDING TO GUEST'S CALENDAR */
+
+document.getElementById("calendarButton").addEventListener("click", function(event) {
+  event.preventDefault();
+
+  const calendarContent = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Darshi and Devang//Wedding Invitation//EN",
+    "CALSCALE:GREGORIAN",
+    "BEGIN:VEVENT",
+    "UID:darshi-devang-wedding-20270210@example.com",
+    "DTSTAMP:20261207T000000Z",
+    "DTSTART;VALUE=DATE:20270210",
+    "DTEND;VALUE=DATE:20270211",
+    "SUMMARY:Darshi & Devang - Wedding Celebration",
+    "LOCATION:Atal Bihari Vajhpay Bhavan, Near Sadar Thana, Dungarpur, Rajasthan, India",
+    "DESCRIPTION:Join us to celebrate the wedding of Darshi Dwivedi and Devang Pandya. With love, from Dwivedi Family.",
+    "END:VEVENT",
+    "END:VCALENDAR"
+  ].join("\r\n");
+
+  const calendarFile = new Blob([calendarContent], {
+    type: "text/calendar;charset=utf-8"
+  });
+
+  const downloadUrl = URL.createObjectURL(calendarFile);
+  const downloadLink = document.createElement("a");
+
+  downloadLink.href = downloadUrl;
+  downloadLink.download = "Darshi-and-Devang-Wedding.ics";
+
+  document.body.appendChild(downloadLink);
+  downloadLink.click();
+  downloadLink.remove();
+
+  URL.revokeObjectURL(downloadUrl);
+});
+/* REVEAL SECTIONS AS THE VISITOR SCROLLS */
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(section => {
+  revealObserver.observe(section);
+});
+/* RSVP INTERACTION — GOOGLE SHEETS CONNECTION */
+
+const GOOGLE_SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbykoAmm-ZjveNFwZT5v0tgNxUagma0UwnmBr18cSjYJcLDhTSIJcs616m8NQ6SHP3rt/exec";
+
+let selectedResponse = "";
+let selectedGuestCount = 0;
+
+const rsvpChoices = document.querySelectorAll(".rsvp-choice");
+const guestCountArea = document.getElementById("guestCountArea");
+const guestCountButtons = document.querySelectorAll(".guest-count-button");
+const rsvpSubmit = document.getElementById("rsvpSubmit");
+const rsvpMessage = document.getElementById("rsvpMessage");
+const invitationCode = document.getElementById("invitationCode");
+
+rsvpChoices.forEach(button => {
+  button.addEventListener("click", () => {
+    selectedResponse = button.dataset.response;
+    selectedGuestCount = 0;
+
+    rsvpChoices.forEach(choice => choice.classList.remove("selected"));
+    button.classList.add("selected");
+
+    guestCountButtons.forEach(count => count.classList.remove("selected"));
+
+    if (selectedResponse === "yes") {
+      guestCountArea.classList.add("visible");
+      rsvpSubmit.classList.remove("visible");
+    } else {
+      guestCountArea.classList.remove("visible");
+      rsvpSubmit.classList.add("visible");
+    }
+
+    rsvpMessage.textContent = "";
+  });
+});
+
+guestCountButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    selectedGuestCount = Number(button.dataset.count);
+
+    guestCountButtons.forEach(count => count.classList.remove("selected"));
+    button.classList.add("selected");
+
+    rsvpSubmit.classList.add("visible");
+    rsvpMessage.textContent = "";
+  });
+});
+
+rsvpSubmit.addEventListener("click", async () => {
+
+  const code = invitationCode.value.trim().toUpperCase();
+
+  if (!code) {
+    rsvpMessage.textContent = "Please enter your invitation code.";
+    return;
+  }
+
+  if (!selectedResponse) {
+    rsvpMessage.textContent = "Please select your RSVP response.";
+    return;
+  }
+
+  if (selectedResponse === "yes" && selectedGuestCount === 0) {
+    rsvpMessage.textContent = "Please select the number of guests.";
+    return;
+  }
+
+  rsvpSubmit.disabled = true;
+  rsvpMessage.textContent = "Sending your response...";
+
+  const rsvpData = {
+    code: code,
+    response: selectedResponse,
+    guestCount: selectedResponse === "yes" ? selectedGuestCount : 0
+  };
+
+  try {
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify(rsvpData)
+    });
+
+    rsvpMessage.textContent =
+      "Your RSVP request has been sent. Thank you!";
+
+  } catch (error) {
+    rsvpMessage.textContent =
+      "Unable to send your response. Please try again.";
+  } finally {
+    rsvpSubmit.disabled = false;
+  }
+});
+</script>
+
+</body>
+</html>
